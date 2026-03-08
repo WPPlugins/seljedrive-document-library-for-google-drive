@@ -1,0 +1,149 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: seljedrive-document-library-for-google-drive 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-27 00:00+0000\n"
+"PO-Revision-Date: 2026-02-28 22:59+0100\n"
+"Last-Translator: Tormod Seljenes <tormod@seljenes.no>\n"
+"Language-Team: \n"
+"Language: nb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.8\n"
+
+msgid "Search…"
+msgstr "Søk..."
+
+msgid "Search"
+msgstr "Søk"
+
+msgid "Clear"
+msgstr "Tøm"
+
+msgid "Root"
+msgstr "Root"
+
+msgid "Folder"
+msgstr "Mappe"
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "Modified"
+msgstr "Endret"
+
+msgid "Size"
+msgstr "Størrelse"
+
+msgid "Actions"
+msgstr "Handling"
+
+msgid "No items found."
+msgstr "Ingen filer funnet."
+
+msgid "Open"
+msgstr "Åpne"
+
+msgid "Download"
+msgstr "Last ned"
+
+msgid "Loading…"
+msgstr "Last..."
+
+msgid "Searching…"
+msgstr "Søker..."
+
+msgid "Failed to load items."
+msgstr "Feilet å laste filer."
+
+msgid "Failed to load items. HTTP {status}{detail}"
+msgstr "Feilet å laste filer. HTTP {status}{detail}"
+
+msgid "Search failed."
+msgstr "Søk feilet."
+
+msgid "Search failed. HTTP {status}{detail}"
+msgstr "Søk feilet. HTTP {status}{detail}"
+
+msgid "Google OAuth"
+msgstr "Google OAuth"
+
+msgid "Client ID"
+msgstr "Klient ID"
+
+msgid "Client Secret"
+msgstr "Klient Secret"
+
+msgid "Save"
+msgstr "Lagre"
+
+msgid "Redirect URI:"
+msgstr "Redirect URI:"
+
+msgid "Status:"
+msgstr "Status:"
+
+msgid "Connected"
+msgstr "Tilkoblet"
+
+msgid "Disconnect"
+msgstr "Koble fra"
+
+msgid "Not connected"
+msgstr "Ikke koblet"
+
+msgid "Connect Google"
+msgstr "Koble til Google"
+
+msgid "Donate"
+msgstr "Støtt oss"
+
+msgid "Libraries"
+msgstr "Biblioteker"
+
+msgid "No libraries yet."
+msgstr "Ingen biblioteker enda."
+
+msgid "Access"
+msgstr "Tilgang"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Edit"
+msgstr "Endre"
+
+msgid "Delete"
+msgstr "Slett"
+
+msgid "Edit Library"
+msgstr "Endre bibliotek"
+
+msgid "Add Library"
+msgstr "Legg til bibliotek"
+
+msgid "Public Folder Share URL"
+msgstr "Public Folder Share URL"
+
+msgid "Public"
+msgstr "Public"
+
+msgid "Logged-in users"
+msgstr "Innloggete brukere"
+
+msgid "Specific roles"
+msgstr "Spesifikke roller"
+
+msgid "Allowed roles"
+msgstr "Tillatte roller"
+
+msgid "Update Library"
+msgstr "Oppdater biblioteket"
+
+msgid "Cancel"
+msgstr "Angre"
+
+msgid "Delete this library?"
+msgstr "Slett dette biblioteket?"
