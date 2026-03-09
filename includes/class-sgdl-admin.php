@@ -108,10 +108,27 @@ final class SGDL_Admin
 
             $hide_open = false;
             $hide_download = false;
+            $remove_header = false;
+            $use_thumbnails = false;
+            $frontend_locale = '';
+            $root_label = '';
             $allowed_exts = [];
 
             $hide_open = !empty($post['hide_open']);
             $hide_download = !empty($post['hide_download']);
+            $remove_header = !empty($post['remove_header']);
+            $use_thumbnails = !empty($post['use_thumbnails']);
+
+            $frontend_locale = sanitize_text_field((string)($post['frontend_locale'] ?? ''));
+            $allowed_locales = array_values(array_unique(array_filter(array_merge([
+                'en_US',
+                (string)get_locale(),
+            ], function_exists('get_available_languages') ? (array)get_available_languages() : []))));
+            if ($frontend_locale !== '' && !in_array($frontend_locale, $allowed_locales, true)) {
+                $frontend_locale = '';
+            }
+
+            $root_label = sanitize_text_field((string)($post['root_label'] ?? ''));
 
             $raw_exts = sanitize_text_field((string)($post['allowed_exts'] ?? ''));
             if ($raw_exts !== '') {
@@ -132,6 +149,10 @@ final class SGDL_Admin
                 'allowed_roles' => $allowed_roles,
                 'hide_open' => $hide_open,
                 'hide_download' => $hide_download,
+                'remove_header' => $remove_header,
+                'use_thumbnails' => $use_thumbnails,
+                'frontend_locale' => $frontend_locale,
+                'root_label' => $root_label,
                 'allowed_exts' => $allowed_exts,
             ];
 
@@ -214,6 +235,10 @@ final class SGDL_Admin
 
         $lib_hide_open = !empty($edit_lib['hide_open']);
         $lib_hide_download = !empty($edit_lib['hide_download']);
+        $lib_remove_header = !empty($edit_lib['remove_header']);
+        $lib_use_thumbnails = !empty($edit_lib['use_thumbnails']);
+        $lib_frontend_locale = (string)($edit_lib['frontend_locale'] ?? '');
+        $lib_root_label = (string)($edit_lib['root_label'] ?? '');
         $lib_allowed_exts = $edit_lib && isset($edit_lib['allowed_exts']) && is_array($edit_lib['allowed_exts']) ? implode(',', $edit_lib['allowed_exts']) : '';
 
         $confirm_delete = __('Delete this library?', 'seljedrive-document-library-for-google-drive');
@@ -231,6 +256,10 @@ final class SGDL_Admin
             $lib_roles = [];
             $lib_hide_open = false;
             $lib_hide_download = false;
+            $lib_remove_header = false;
+            $lib_use_thumbnails = false;
+            $lib_frontend_locale = '';
+            $lib_root_label = '';
             $lib_allowed_exts = '';
         }
 
@@ -336,6 +365,22 @@ final class SGDL_Admin
         echo '<tr><th scope="row" title="' . esc_attr__('Optional UI tweaks for the frontend library view.', 'seljedrive-document-library-for-google-drive') . '">' . esc_html__('Customization', 'seljedrive-document-library-for-google-drive') . '</th><td>';
         echo '<label style="display:block" title="' . esc_attr__('Hide the Open action button on the frontend.', 'seljedrive-document-library-for-google-drive') . '"><input type="checkbox" name="hide_open" value="1"' . checked($lib_hide_open, true, false) . ' /> ' . esc_html__('Hide Open button', 'seljedrive-document-library-for-google-drive') . '</label>';
         echo '<label style="display:block" title="' . esc_attr__('Hide the Download action button on the frontend.', 'seljedrive-document-library-for-google-drive') . '"><input type="checkbox" name="hide_download" value="1"' . checked($lib_hide_download, true, false) . ' /> ' . esc_html__('Hide Download button', 'seljedrive-document-library-for-google-drive') . '</label>';
+        echo '<label style="display:block" title="' . esc_attr__('Remove the breadcrumbs and search header area from the frontend.', 'seljedrive-document-library-for-google-drive') . '"><input type="checkbox" name="remove_header" value="1"' . checked($lib_remove_header, true, false) . ' /> ' . esc_html__('Remove header from frontend', 'seljedrive-document-library-for-google-drive') . '</label>';
+        echo '<label style="display:block" title="' . esc_attr__('Use Google Drive file preview thumbnails as icons in the frontend list.', 'seljedrive-document-library-for-google-drive') . '"><input type="checkbox" name="use_thumbnails" value="1"' . checked($lib_use_thumbnails, true, false) . ' /> ' . esc_html__('Icon is preview of file content', 'seljedrive-document-library-for-google-drive') . '</label>';
+        $available_locales = array_values(array_unique(array_filter(array_merge([
+            'en_US',
+            (string)get_locale(),
+        ], function_exists('get_available_languages') ? (array)get_available_languages() : []))));
+        echo '<label style="display:block" title="' . esc_attr__('Choose the language for this library UI on the frontend.', 'seljedrive-document-library-for-google-drive') . '">' . esc_html__('Frontend language', 'seljedrive-document-library-for-google-drive') . ' <select name="frontend_locale">';
+        echo '<option value=""' . selected($lib_frontend_locale, '', false) . '>' . esc_html__('Default (site language)', 'seljedrive-document-library-for-google-drive') . '</option>';
+        foreach ($available_locales as $loc) {
+            if ($loc === '') {
+                continue;
+            }
+            echo '<option value="' . esc_attr((string)$loc) . '"' . selected($lib_frontend_locale, (string)$loc, false) . '>' . esc_html((string)$loc) . '</option>';
+        }
+        echo '</select></label>';
+        echo '<label style="display:block" title="' . esc_attr__('Optional label for the root folder breadcrumb. Leave empty to use the default.', 'seljedrive-document-library-for-google-drive') . '">' . esc_html__('Root folder label', 'seljedrive-document-library-for-google-drive') . ' <input name="root_label" type="text" class="regular-text" value="' . esc_attr($lib_root_label) . '" /></label>';
         echo '</td></tr>';
 
         echo '<tr><th scope="row"><label for="sgdl_allowed_exts" title="' . esc_attr__('Comma-separated list. Leave empty to allow all file types.', 'seljedrive-document-library-for-google-drive') . '">' . esc_html__('Allowed file extensions', 'seljedrive-document-library-for-google-drive') . '</label></th><td>';

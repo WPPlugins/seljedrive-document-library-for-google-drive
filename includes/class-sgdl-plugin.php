@@ -65,39 +65,66 @@ final class SGDL_Plugin
                 'restUrl' => esc_url_raw(rest_url('sgdl/v1')),
                 'nonce' => $nonce,
                 'iconBaseUrl' => esc_url_raw(SGDL_PLUGIN_URL . 'assets/icons/'),
-                'strings' => [
-                    'searchPlaceholder' => __('Search…', 'seljedrive-document-library-for-google-drive'),
-                    'search' => __('Search', 'seljedrive-document-library-for-google-drive'),
-                    'clear' => __('Clear', 'seljedrive-document-library-for-google-drive'),
-                    'root' => __('Root', 'seljedrive-document-library-for-google-drive'),
-                    'folder' => __('Folder', 'seljedrive-document-library-for-google-drive'),
-                    'name' => __('Name', 'seljedrive-document-library-for-google-drive'),
-                    'modified' => __('Modified', 'seljedrive-document-library-for-google-drive'),
-                    'size' => __('Size', 'seljedrive-document-library-for-google-drive'),
-                    'actions' => __('Actions', 'seljedrive-document-library-for-google-drive'),
-                    'noItemsFound' => __('No items found.', 'seljedrive-document-library-for-google-drive'),
-                    'open' => __('Open', 'seljedrive-document-library-for-google-drive'),
-                    'download' => __('Download', 'seljedrive-document-library-for-google-drive'),
-                    'loading' => __('Loading…', 'seljedrive-document-library-for-google-drive'),
-                    'searching' => __('Searching…', 'seljedrive-document-library-for-google-drive'),
-                    'failedToLoadItems' => __('Failed to load items.', 'seljedrive-document-library-for-google-drive'),
-                    'failedToLoadItemsHttp' => __('Failed to load items. HTTP {status}{detail}', 'seljedrive-document-library-for-google-drive'),
-                    'searchFailed' => __('Search failed.', 'seljedrive-document-library-for-google-drive'),
-                    'searchFailedHttp' => __('Search failed. HTTP {status}{detail}', 'seljedrive-document-library-for-google-drive'),
-                ],
+                'strings' => [],
             ]);
             $did_localize = true;
         }
 
         $hide_open = !empty($library['hide_open']);
         $hide_download = !empty($library['hide_download']);
+        $remove_header = !empty($library['remove_header']);
+        $use_thumbnails = !empty($library['use_thumbnails']);
+        $frontend_locale = (string)($library['frontend_locale'] ?? '');
+        $root_label = (string)($library['root_label'] ?? '');
+
+        $did_switch_locale = false;
+        if ($frontend_locale !== '' && function_exists('switch_to_locale')) {
+            $did_switch_locale = (bool)switch_to_locale($frontend_locale);
+        }
+
+        $strings = [
+            'searchPlaceholder' => __('Search…', 'seljedrive-document-library-for-google-drive'),
+            'search' => __('Search', 'seljedrive-document-library-for-google-drive'),
+            'clear' => __('Clear', 'seljedrive-document-library-for-google-drive'),
+            'root' => __('Root', 'seljedrive-document-library-for-google-drive'),
+            'folder' => __('Folder', 'seljedrive-document-library-for-google-drive'),
+            'name' => __('Name', 'seljedrive-document-library-for-google-drive'),
+            'modified' => __('Modified', 'seljedrive-document-library-for-google-drive'),
+            'size' => __('Size', 'seljedrive-document-library-for-google-drive'),
+            'actions' => __('Actions', 'seljedrive-document-library-for-google-drive'),
+            'noItemsFound' => __('No items found.', 'seljedrive-document-library-for-google-drive'),
+            'open' => __('Open', 'seljedrive-document-library-for-google-drive'),
+            'download' => __('Download', 'seljedrive-document-library-for-google-drive'),
+            'loading' => __('Loading…', 'seljedrive-document-library-for-google-drive'),
+            'searching' => __('Searching…', 'seljedrive-document-library-for-google-drive'),
+            'failedToLoadItems' => __('Failed to load items.', 'seljedrive-document-library-for-google-drive'),
+            'failedToLoadItemsHttp' => __('Failed to load items. HTTP {status}{detail}', 'seljedrive-document-library-for-google-drive'),
+            'searchFailed' => __('Search failed.', 'seljedrive-document-library-for-google-drive'),
+            'searchFailedHttp' => __('Search failed. HTTP {status}{detail}', 'seljedrive-document-library-for-google-drive'),
+        ];
+
+        if ($did_switch_locale && function_exists('restore_previous_locale')) {
+            restore_previous_locale();
+        }
+
+        $strings_json = wp_json_encode($strings);
 
         $attrs = ' data-library-id="' . esc_attr($library_id) . '"';
+        $attrs .= ' data-strings="' . esc_attr((string)$strings_json) . '"';
         if ($hide_open) {
             $attrs .= ' data-hide-open="1"';
         }
         if ($hide_download) {
             $attrs .= ' data-hide-download="1"';
+        }
+        if ($remove_header) {
+            $attrs .= ' data-remove-header="1"';
+        }
+        if ($use_thumbnails) {
+            $attrs .= ' data-use-thumbnails="1"';
+        }
+        if ($root_label !== '') {
+            $attrs .= ' data-root-label="' . esc_attr($root_label) . '"';
         }
 
         return '<div class="sgdl"' . $attrs . '></div>';

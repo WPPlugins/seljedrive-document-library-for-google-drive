@@ -91,21 +91,35 @@
     var roots = document.querySelectorAll('.sgdl[data-library-id]');
     if (!roots || roots.length === 0 || !window.SGDL_DATA) return;
 
-    var STR = (window.SGDL_DATA && window.SGDL_DATA.strings) ? window.SGDL_DATA.strings : {};
-
-    function t(key, fallback) {
-      if (STR && Object.prototype.hasOwnProperty.call(STR, key) && STR[key] !== null && STR[key] !== undefined && String(STR[key]) !== '') {
-        return String(STR[key]);
-      }
-      return fallback;
-    }
-
     function mount(root) {
       var libraryId = root.getAttribute('data-library-id');
       if (!libraryId) return;
 
+      var STR = {};
+      var stringsAttr = root.getAttribute('data-strings') || '';
+      if (stringsAttr) {
+        try {
+          STR = JSON.parse(stringsAttr) || {};
+        } catch (e) {
+          STR = {};
+        }
+      }
+      if ((!STR || typeof STR !== 'object') && window.SGDL_DATA && window.SGDL_DATA.strings) {
+        STR = window.SGDL_DATA.strings;
+      }
+
+      function t(key, fallback) {
+        if (STR && Object.prototype.hasOwnProperty.call(STR, key) && STR[key] !== null && STR[key] !== undefined && String(STR[key]) !== '') {
+          return String(STR[key]);
+        }
+        return fallback;
+      }
+
       var hideOpen = root.getAttribute('data-hide-open') === '1';
       var hideDownload = root.getAttribute('data-hide-download') === '1';
+      var removeHeader = root.getAttribute('data-remove-header') === '1';
+      var useThumbnails = root.getAttribute('data-use-thumbnails') === '1';
+      var rootLabel = root.getAttribute('data-root-label') || '';
 
       var stack = []; // {name, ref}
       var currentItems = [];
@@ -118,8 +132,9 @@
       var msg = el('div', { class: 'sgdl__muted', text: '' });
 
       function renderCrumbs() {
+        if (removeHeader) return;
         crumbs.innerHTML = '';
-        var home = el('a', { href: '#', text: t('root', 'Root') });
+        var home = el('a', { href: '#', text: rootLabel || t('root', 'Root') });
         home.addEventListener('click', function (e) {
           e.preventDefault();
           stack = [];
@@ -143,17 +158,19 @@
 
       function renderTable(items) {
         table.innerHTML = '';
-        var thead = el('thead');
-        thead.appendChild(
-          el('tr', null, [
-            el('th', { class: 'sgdl__icon-cell', text: '' }),
-            el('th', { text: t('name', 'Name') }),
-            el('th', { text: t('modified', 'Modified') }),
-            el('th', { text: t('size', 'Size') }),
-            el('th', { text: t('actions', 'Actions') })
-          ])
-        );
-        table.appendChild(thead);
+        if (!removeHeader) {
+          var thead = el('thead');
+          thead.appendChild(
+            el('tr', null, [
+              el('th', { class: 'sgdl__icon-cell', text: '' }),
+              el('th', { text: t('name', 'Name') }),
+              el('th', { text: t('modified', 'Modified') }),
+              el('th', { text: t('size', 'Size') }),
+              el('th', { text: t('actions', 'Actions') })
+            ])
+          );
+          table.appendChild(thead);
+        }
 
         var tbody = el('tbody');
         if (!items || items.length === 0) {
@@ -168,8 +185,17 @@
           );
         } else {
           items.forEach(function (it) {
-            var iconImg = el('img', { class: 'sgdl__icon', src: iconUrlFor(it), alt: '' });
+            var useThumb = useThumbnails && !it.isFolder && it.thumbnailUrl;
+            var iconSrc = useThumb ? String(it.thumbnailUrl) : iconUrlFor(it);
+            var iconImg = el('img', { class: useThumb ? 'sgdl__icon sgdl__icon--thumb' : 'sgdl__icon', src: iconSrc, alt: '' });
             iconImg.addEventListener('error', function () {
+              if (useThumb) {
+                useThumb = false;
+                iconImg.className = 'sgdl__icon';
+                iconImg.src = iconUrlFor(it);
+                return;
+              }
+
               var base = (window.SGDL_DATA && window.SGDL_DATA.iconBaseUrl) ? window.SGDL_DATA.iconBaseUrl : '';
               if (base && iconImg.src !== base + 'file.svg') {
                 iconImg.src = base + 'file.svg';
@@ -323,7 +349,9 @@
       });
 
       root.innerHTML = '';
-      root.appendChild(bar);
+      if (!removeHeader) {
+        root.appendChild(bar);
+      }
       root.appendChild(msg);
       root.appendChild(table);
 

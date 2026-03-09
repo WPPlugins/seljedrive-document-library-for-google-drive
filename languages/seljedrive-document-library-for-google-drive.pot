@@ -1,0 +1,259 @@
+﻿msgid ""
+msgstr ""
+"Project-Id-Version: seljedrive-document-library-for-google-drive 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-09 09:47+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A label for your own reference (not shown on the frontend)."
+msgstr ""
+
+msgid "Access"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Add Library"
+msgstr ""
+
+msgid "Allow users with the %s role to access this library."
+msgstr ""
+
+msgid "Allowed file extensions"
+msgstr ""
+
+msgid "Allowed roles"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Cancel editing and return to the list."
+msgstr ""
+
+msgid "Choose the language for this library UI on the frontend."
+msgstr ""
+
+msgid "Choose who can access this library."
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "Client Secret"
+msgstr ""
+
+msgid "Comma-separated list. Leave empty to allow all file types."
+msgstr ""
+
+msgid "Connect Google"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Copy shortcode"
+msgstr ""
+
+msgid "Customization"
+msgstr ""
+
+msgid "Default (site language)"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete this library."
+msgstr ""
+
+msgid "Delete this library?"
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Disconnect your WordPress site from Google."
+msgstr ""
+
+msgid "Donate"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit Library"
+msgstr ""
+
+msgid "Edit this library settings."
+msgstr ""
+
+msgid "Failed to load items."
+msgstr ""
+
+msgid "Failed to load items. HTTP {status}{detail}"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Frontend language"
+msgstr ""
+
+msgid "Google OAuth"
+msgstr ""
+
+msgid "Hide Download button"
+msgstr ""
+
+msgid "Hide Open button"
+msgstr ""
+
+msgid "Hide the Download action button on the frontend."
+msgstr ""
+
+msgid "Hide the Open action button on the frontend."
+msgstr ""
+
+msgid "Icon is preview of file content"
+msgstr ""
+
+msgid "If access is restricted to roles, select which roles can use the library."
+msgstr ""
+
+msgid "Libraries"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Logged-in users"
+msgstr ""
+
+msgid "Modified"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "No items found."
+msgstr ""
+
+msgid "No libraries yet."
+msgstr ""
+
+msgid "Not connected"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Optional label for the root folder breadcrumb. Leave empty to use the default."
+msgstr ""
+
+msgid "Optional UI tweaks for the frontend library view."
+msgstr ""
+
+msgid "Paste the OAuth Client ID from your Google Cloud project."
+msgstr ""
+
+msgid "Paste the OAuth Client Secret from your Google Cloud project."
+msgstr ""
+
+msgid "Paste the share link to a public Google Drive folder."
+msgstr ""
+
+msgid "Public"
+msgstr ""
+
+msgid "Public Folder Share URL"
+msgstr ""
+
+msgid "Redirect URI:"
+msgstr ""
+
+msgid "Remove header from frontend"
+msgstr ""
+
+msgid "Remove the breadcrumbs and search header area from the frontend."
+msgstr ""
+
+msgid "Root"
+msgstr ""
+
+msgid "Root folder label"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save the Google OAuth application settings."
+msgstr ""
+
+msgid "Save this library configuration."
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search failed."
+msgstr ""
+
+msgid "Search failed. HTTP {status}{detail}"
+msgstr ""
+
+msgid "Search…"
+msgstr ""
+
+msgid "Searching…"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Shortcode"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Specific roles"
+msgstr ""
+
+msgid "Start the Google authorization flow and connect this site."
+msgstr ""
+
+msgid "Status:"
+msgstr ""
+
+msgid "Support development by making a donation."
+msgstr ""
+
+msgid "Update Library"
+msgstr ""
+
+msgid "Use Google Drive file preview thumbnails as icons in the frontend list."
+msgstr ""
+
+msgid "Use this shortcode to embed the library on a page."
+msgstr ""
+
+msgid "Who can access this library via REST calls."
+msgstr ""
+

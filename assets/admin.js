@@ -39,6 +39,29 @@
     var originalTitle = el.getAttribute('title');
     el.setAttribute('title', copiedText);
 
+    if (el.tagName === 'BUTTON' && el.classList.contains('button-link')) {
+      var codeEl = el.querySelector('code');
+      var originalText = codeEl ? codeEl.textContent : el.textContent;
+      if (codeEl) {
+        codeEl.textContent = copiedText;
+      } else {
+        el.textContent = copiedText;
+      }
+      window.setTimeout(function () {
+        if (codeEl) {
+          codeEl.textContent = originalText;
+        } else {
+          el.textContent = originalText;
+        }
+        if (originalTitle !== null) {
+          el.setAttribute('title', originalTitle);
+        } else {
+          el.removeAttribute('title');
+        }
+      }, 1200);
+      return;
+    }
+
     if (el.tagName === 'BUTTON' && el.classList.contains('button') && !el.classList.contains('button-link')) {
       var originalText = el.textContent;
       el.textContent = copiedText;

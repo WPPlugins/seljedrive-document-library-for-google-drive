@@ -11,7 +11,7 @@ Donate link: https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h
 - Requires at least: 6.0
 - Tested up to: 6.9
 - Requires PHP: 7.4
-- Stable tag: 1.0
+- Stable tag: 1.1.0
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,7 +195,21 @@ WordPress typically uses compiled `.mo` files at runtime.
 
 ## Changelog
 
-### 1.0
+### 1.1.0
+
+- Added per-library option to choose frontend language (installed WordPress languages)
+
+### 1.0.3
+
+- Added option to show Google Drive file preview thumbnails as icons
+- Improved copied confirmation when clicking the shortcode
+
+### 1.0.2
+
+- Added option to remove header from frontend
+- Added option to customize the root folder label
+
+### 1.0.1
 
 - Renamed main plugin file
 - Version bump
@@ -242,7 +256,19 @@ WordPress typically uses compiled `.mo` files at runtime.
 
 ## Upgrade Notice
 
-### 1.0
+### 1.1.0
+
+- New frontend language customization option.
+
+### 1.0.3
+
+- New customization option.
+
+### 1.0.2
+
+- New customization options.
+
+### 1.0.1
 
 - Version bump.
 

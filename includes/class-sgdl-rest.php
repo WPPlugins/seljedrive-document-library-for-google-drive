@@ -231,6 +231,7 @@ final class SGDL_Rest
                 'modified' => (string)($item['modifiedTime'] ?? ''),
                 'webUrl' => (string)($item['webViewLink'] ?? ''),
                 'downloadUrl' => (string)($item['webContentLink'] ?? ''),
+                'thumbnailUrl' => (string)($item['thumbnailLink'] ?? ''),
                 'mimeType' => $mime,
                 'ref' => $this->sign_ref($id, [
                     'fileId' => (string)($item['id'] ?? ''),
@@ -321,6 +322,7 @@ final class SGDL_Rest
                 'modified' => (string)($item['modifiedTime'] ?? ''),
                 'webUrl' => (string)($item['webViewLink'] ?? ''),
                 'downloadUrl' => (string)($item['webContentLink'] ?? ''),
+                'thumbnailUrl' => (string)($item['thumbnailLink'] ?? ''),
                 'mimeType' => $mime,
                 'ref' => $this->sign_ref($id, [
                     'fileId' => (string)($item['id'] ?? ''),

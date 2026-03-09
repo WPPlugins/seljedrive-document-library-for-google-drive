@@ -213,7 +213,7 @@ final class SGDL_Drive
         return $this->request('GET', '/files', [
             'q' => $q,
             'pageSize' => 200,
-            'fields' => 'files(id,name,mimeType,modifiedTime,size,webViewLink,webContentLink)',
+            'fields' => 'files(id,name,mimeType,modifiedTime,size,webViewLink,webContentLink,thumbnailLink,iconLink)',
             'orderBy' => 'folder,name',
             'supportsAllDrives' => 'true',
             'includeItemsFromAllDrives' => 'true',
@@ -237,7 +237,7 @@ final class SGDL_Drive
         return $this->request('GET', '/files', [
             'q' => $q,
             'pageSize' => 200,
-            'fields' => 'files(id,name,mimeType,modifiedTime,size,webViewLink,webContentLink)',
+            'fields' => 'files(id,name,mimeType,modifiedTime,size,webViewLink,webContentLink,thumbnailLink,iconLink)',
             'supportsAllDrives' => 'true',
             'includeItemsFromAllDrives' => 'true',
         ]);

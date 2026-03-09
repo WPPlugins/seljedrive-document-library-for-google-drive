@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: seljedrive-document-library-for-google-drive 1.0\n"
+"Project-Id-Version: seljedrive-document-library-for-google-drive 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-27 00:00+0000\n"
-"PO-Revision-Date: 2026-02-28 22:59+0100\n"
+"POT-Creation-Date: 2026-03-09 09:47+0000\n"
+"PO-Revision-Date: 2026-03-09 10:58+0100\n"
 "Last-Translator: Tormod Seljenes <tormod@seljenes.no>\n"
 "Language-Team: \n"
 "Language: nb\n"
@@ -13,62 +13,41 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.8\n"
 
-msgid "Search…"
-msgstr "Søk..."
+msgid "A label for your own reference (not shown on the frontend)."
+msgstr "En etikett for din egen referanse (vises ikke i frontenden)"
 
-msgid "Search"
-msgstr "Søk"
-
-msgid "Clear"
-msgstr "Tøm"
-
-msgid "Root"
-msgstr "Root"
-
-msgid "Folder"
-msgstr "Mappe"
-
-msgid "Name"
-msgstr "Navn"
-
-msgid "Modified"
-msgstr "Endret"
-
-msgid "Size"
-msgstr "Størrelse"
+msgid "Access"
+msgstr "Tilgang"
 
 msgid "Actions"
 msgstr "Handling"
 
-msgid "No items found."
-msgstr "Ingen filer funnet."
+msgid "Add Library"
+msgstr "Legg til bibliotek"
 
-msgid "Open"
-msgstr "Åpne"
+msgid "Allow users with the %s role to access this library."
+msgstr "Tillat brukere med %s‑rollen å få tilgang til dette biblioteket."
 
-msgid "Download"
-msgstr "Last ned"
+msgid "Allowed file extensions"
+msgstr "Tillatte filtyper"
 
-msgid "Loading…"
-msgstr "Last..."
+msgid "Allowed roles"
+msgstr "Tillatte roller"
 
-msgid "Searching…"
-msgstr "Søker..."
+msgid "Cancel"
+msgstr "Angre"
 
-msgid "Failed to load items."
-msgstr "Feilet å laste filer."
+msgid "Cancel editing and return to the list."
+msgstr "Avbryt redigering og gå tilbake til listen."
 
-msgid "Failed to load items. HTTP {status}{detail}"
-msgstr "Feilet å laste filer. HTTP {status}{detail}"
+msgid "Choose the language for this library UI on the frontend."
+msgstr "Velg språket for dette bibliotekets brukergrensesnitt på frontenden."
 
-msgid "Search failed."
-msgstr "Søk feilet."
+msgid "Choose who can access this library."
+msgstr "Velg hvem som har tilgang til biblioteket."
 
-msgid "Search failed. HTTP {status}{detail}"
-msgstr "Søk feilet. HTTP {status}{detail}"
-
-msgid "Google OAuth"
-msgstr "Google OAuth"
+msgid "Clear"
+msgstr "Tøm"
 
 msgid "Client ID"
 msgstr "Klient ID"
@@ -76,74 +55,217 @@ msgstr "Klient ID"
 msgid "Client Secret"
 msgstr "Klient Secret"
 
-msgid "Save"
-msgstr "Lagre"
-
-msgid "Redirect URI:"
-msgstr "Redirect URI:"
-
-msgid "Status:"
-msgstr "Status:"
-
-msgid "Connected"
-msgstr "Tilkoblet"
-
-msgid "Disconnect"
-msgstr "Koble fra"
-
-msgid "Not connected"
-msgstr "Ikke koblet"
+msgid "Comma-separated list. Leave empty to allow all file types."
+msgstr "Kommaseparert liste. La stå tomt for å tillate alle filtyper."
 
 msgid "Connect Google"
 msgstr "Koble til Google"
 
-msgid "Donate"
-msgstr "Støtt oss"
+msgid "Connected"
+msgstr "Tilkoblet"
 
-msgid "Libraries"
-msgstr "Biblioteker"
+msgid "Copied"
+msgstr "Kopiert"
 
-msgid "No libraries yet."
-msgstr "Ingen biblioteker enda."
+msgid "Copy"
+msgstr "Kopier"
 
-msgid "Access"
-msgstr "Tilgang"
+msgid "Copy shortcode"
+msgstr "Kopier shortcode"
 
-msgid "Shortcode"
-msgstr "Shortcode"
+msgid "Customization"
+msgstr "Tilpasning"
 
-msgid "Edit"
-msgstr "Endre"
+msgid "Default (site language)"
+msgstr "Standardvalg (nettstedsspråk)"
 
 msgid "Delete"
 msgstr "Slett"
 
+msgid "Delete this library."
+msgstr "Slett dette biblioteket."
+
+msgid "Delete this library?"
+msgstr "Slett dette biblioteket?"
+
+msgid "Disconnect"
+msgstr "Koble fra"
+
+msgid "Disconnect your WordPress site from Google."
+msgstr "Koble WordPress‑nettstedet ditt fra Google."
+
+msgid "Donate"
+msgstr "Støtt oss"
+
+msgid "Download"
+msgstr "Last ned"
+
+msgid "Edit"
+msgstr "Endre"
+
 msgid "Edit Library"
 msgstr "Endre bibliotek"
 
-msgid "Add Library"
-msgstr "Legg til bibliotek"
+msgid "Edit this library settings."
+msgstr "Rediger innstillingene for dette biblioteket."
 
-msgid "Public Folder Share URL"
-msgstr "Public Folder Share URL"
+msgid "Failed to load items."
+msgstr "Feilet å laste filer."
 
-msgid "Public"
-msgstr "Public"
+msgid "Failed to load items. HTTP {status}{detail}"
+msgstr "Feilet å laste filer. HTTP {status}{detail}"
+
+msgid "Folder"
+msgstr "Mappe"
+
+msgid "Frontend language"
+msgstr "Forsidespråk"
+
+msgid "Google OAuth"
+msgstr "Google OAuth"
+
+msgid "Hide Download button"
+msgstr "Skjul nedlastingsknapp"
+
+msgid "Hide Open button"
+msgstr "Skjul åpne fil knapp"
+
+msgid "Hide the Download action button on the frontend."
+msgstr "Skjul handlingsknappen «Last ned» på forsiden."
+
+msgid "Hide the Open action button on the frontend."
+msgstr "Skjul handlingsknappen «Åpne» på forsiden."
+
+msgid "Icon is preview of file content"
+msgstr "Ikonet er en forhåndsvisning av filinnholdet"
+
+msgid ""
+"If access is restricted to roles, select which roles can use the library."
+msgstr ""
+"Hvis tilgangen er begrenset til roller, velg hvilke roller som kan bruke "
+"biblioteket."
+
+msgid "Libraries"
+msgstr "Biblioteker"
+
+msgid "Loading…"
+msgstr "Laster..."
 
 msgid "Logged-in users"
 msgstr "Innloggete brukere"
 
+msgid "Modified"
+msgstr "Endret"
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "No items found."
+msgstr "Ingen filer funnet."
+
+msgid "No libraries yet."
+msgstr "Ingen biblioteker enda."
+
+msgid "Not connected"
+msgstr "Ikke koblet"
+
+msgid "Open"
+msgstr "Åpne"
+
+msgid ""
+"Optional label for the root folder breadcrumb. Leave empty to use the "
+"default."
+msgstr ""
+"Valgfri etikett for rotmappens brødsmulesti. La stå tomt for å bruke "
+"standardverdien."
+
+msgid "Optional UI tweaks for the frontend library view."
+msgstr "Valgfrie UI‑justeringer for bibliotekvisningen på forsiden."
+
+msgid "Paste the OAuth Client ID from your Google Cloud project."
+msgstr "Lim inn OAuth‑klient‑ID‑en fra Google Cloud‑prosjektet ditt."
+
+msgid "Paste the OAuth Client Secret from your Google Cloud project."
+msgstr "Lim inn OAuth‑klienthemmeligheten fra Google Cloud‑prosjektet ditt."
+
+msgid "Paste the share link to a public Google Drive folder."
+msgstr "Lim inn delingslenken til en offentlig Google Drive‑mappe"
+
+msgid "Public"
+msgstr "Offentlig"
+
+msgid "Public Folder Share URL"
+msgstr "Delings‑URL for offentlig mapp"
+
+msgid "Redirect URI:"
+msgstr "Redirect URI:"
+
+msgid "Remove header from frontend"
+msgstr "Fjern toppteksten fra forsiden"
+
+msgid "Remove the breadcrumbs and search header area from the frontend."
+msgstr "Fjern brødsmulestien og søkeområdet fra forsiden."
+
+msgid "Root"
+msgstr "Root"
+
+msgid "Root folder label"
+msgstr "Etikett for rotmappe"
+
+msgid "Save"
+msgstr "Lagre"
+
+msgid "Save the Google OAuth application settings."
+msgstr "Lagre innstillingene for Google OAuth‑applikasjonen."
+
+msgid "Save this library configuration."
+msgstr "Lagre denne bibliotekskonfigurasjonen"
+
+msgid "Search"
+msgstr "Søk"
+
+msgid "Search failed."
+msgstr "Søk feilet."
+
+msgid "Search failed. HTTP {status}{detail}"
+msgstr "Søk feilet. HTTP {status}{detail}"
+
+msgid "Search…"
+msgstr "Søk..."
+
+msgid "Searching…"
+msgstr "Søker..."
+
+msgid "Settings"
+msgstr "Innstillinger"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Size"
+msgstr "Størrelse"
+
 msgid "Specific roles"
 msgstr "Spesifikke roller"
 
-msgid "Allowed roles"
-msgstr "Tillatte roller"
+msgid "Start the Google authorization flow and connect this site."
+msgstr "Start Google‑autorisasjonsflyten og koble dette nettstedet til"
+
+msgid "Status:"
+msgstr "Status:"
+
+msgid "Support development by making a donation."
+msgstr "Støtt utviklingen med en donasjon."
 
 msgid "Update Library"
 msgstr "Oppdater biblioteket"
 
-msgid "Cancel"
-msgstr "Angre"
+msgid "Use Google Drive file preview thumbnails as icons in the frontend list."
+msgstr ""
+"Bruk forhåndsvisningsminiatyrer fra Google Disk som ikoner i frontendliste."
 
-msgid "Delete this library?"
-msgstr "Slett dette biblioteket?"
+msgid "Use this shortcode to embed the library on a page."
+msgstr "Bruk denne kortkoden for å bygge inn biblioteket på en side."
+
+msgid "Who can access this library via REST calls."
+msgstr "Hvem kan få tilgang til dette biblioteket via REST-kall."

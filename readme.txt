@@ -1,13 +1,16 @@
 === seljeDrive Document Library for Google Drive ===
-Contributors: Tormod Seljenes
+Contributors: seljenes
 Tags: google drive, documents, file browser, shortcode, library
 Donate link: https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+== Short Description ==
+seljeDrive Document Library for Google Drive lets you publish a Google Drive folder on your WordPress site as a simple file explorer.
 
 == Description ==
 
@@ -111,22 +114,9 @@ Stripe Terms / Legal:
 
 == Installation ==
 
-You can install the free version from WordPress.org or by uploading a ZIP.
-
-= Free version (WordPress.org) =
-
 1. In WordPress admin, go to **Plugins -> Add New**.
 2. Search for **seljeDrive Document Library for Google Drive**.
 3. Click **Install Now** and then **Activate**.
-
-= Free version (Upload ZIP) =
-
-1. In WordPress admin, go to **Plugins -> Add New**.
-2. Click **Upload Plugin**.
-3. Choose the plugin ZIP file and click **Install Now**.
-4. Click **Activate**.
-
-After activating, go to **Tools -> seljeDrive Document Library for Google Drive** to configure Google OAuth and libraries.
 
 == Configuration ==
 
@@ -187,7 +177,21 @@ WordPress typically uses compiled `.mo` files at runtime.
 
 == Changelog ==
 
-= 1.0 =
+= 1.1.0 =
+
+- Added per-library option to choose frontend language (installed WordPress languages)
+
+= 1.0.3 =
+
+- Added option to show Google Drive file preview thumbnails as icons
+- Improved copied confirmation when clicking the shortcode
+
+= 1.0.2 =
+
+- Added option to remove header from frontend
+- Added option to customize the root folder label
+
+= 1.0.1 =
 
 - Renamed main plugin file
 - Version bump
@@ -234,7 +238,19 @@ WordPress typically uses compiled `.mo` files at runtime.
 
 == Upgrade Notice ==
 
-= 1.0 =
+= 1.1.0 =
+
+- New frontend language customization option.
+
+= 1.0.3 =
+
+- New customization option.
+
+= 1.0.2 =
+
+- New customization options.
+
+= 1.0.1 =
 
 - Version bump.
 
