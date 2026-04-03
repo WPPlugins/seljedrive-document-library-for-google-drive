@@ -5,7 +5,7 @@ Donate link: https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -180,6 +180,10 @@ WordPress typically uses compiled `.mo` files at runtime.
 
 == Changelog ==
 
+= 1.2.1 =
+
+- Fixed missing template file and admin CSS that caused a broken admin page after the 1.2.0 update
+
 = 1.2.0 =
 
 - Moved settings page from Tools to Settings menu
@@ -251,6 +255,10 @@ WordPress typically uses compiled `.mo` files at runtime.
 - Improved admin UI translations
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+
+Fixes a broken admin page introduced in 1.2.0. Please update immediately.
 
 = 1.2.0 =
 

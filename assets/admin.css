@@ -1,0 +1,164 @@
+/* ── Selje shared layout & brand ───────────────────────────────── */
+.svf-settings-page {
+  --selje-brand: #2e7d7a;
+  --selje-brand-light: #ebf5f4;
+  background: var(--selje-brand-light);
+  padding: 16px;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+}
+
+/* Header card */
+.svf-settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-left: 3px solid var(--selje-brand);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.svf-settings-header h1 {
+  margin: 0;
+  font-size: 1.3em;
+  line-height: 1.4;
+}
+
+.svf-settings-header__subtitle {
+  color: #646970;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.svf-settings-header__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Version badge */
+.svf-version {
+  display: inline-block;
+  background: #f6f7f7;
+  border: 1px solid var(--selje-brand);
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: var(--selje-brand);
+  font-size: 12px;
+}
+
+/* Two-column layout */
+.svf-settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+  gap: 16px;
+  align-items: start;
+}
+
+.svf-settings-main {
+  min-width: 0;
+}
+
+/* Main content card */
+.svf-settings-card {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+/* Sidebar */
+.svf-settings-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.svf-sidebar-box {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.svf-sidebar-box h3 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+}
+
+.svf-doc-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svf-doc-links li {
+  margin: 6px 0;
+}
+
+.svf-doc-links a {
+  font-size: 13px;
+}
+
+/* Donate button sizing (colour kept via sgdl-donate-button) */
+.svf-donate-button {
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.8;
+  padding: 0 10px;
+  min-height: auto;
+}
+
+/* Active tab brand colour */
+.svf-settings-page .nav-tab-active,
+.svf-settings-page .nav-tab-active:hover,
+.svf-settings-page .nav-tab-active:focus {
+  border-bottom-color: var(--selje-brand);
+  color: var(--selje-brand);
+}
+
+@media (max-width: 782px) {
+  .svf-settings-layout {
+    grid-template-columns: 1fr;
+  }
+}
+/* ─────────────────────────────────────────────────────────────── */
+
+.sgdl-roles-row {
+  margin-top: 8px;
+}
+
+.sgdl-library-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sgdl-library-actions form {
+  margin: 0;
+}
+
+.sgdl-donate-button,
+.sgdl-donate-button:visited {
+  background: #ca6ce6;
+  border-color: #ffffff;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.sgdl-donate-button:hover,
+.sgdl-donate-button:focus {
+  background: #b65fd1;
+  border-color: #ffffff;
+  color: #ffffff;
+}
