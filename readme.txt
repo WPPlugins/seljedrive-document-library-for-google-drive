@@ -5,20 +5,17 @@ Donate link: https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-== Short Description ==
-seljeDrive Document Library for Google Drive lets you publish a Google Drive folder on your WordPress site as a simple file explorer.
+Embed a Google Drive folder as a browsable document library on your WordPress site using a simple shortcode.
 
 == Description ==
 
 seljeDrive Document Library for Google Drive lets you publish a Google Drive folder on your WordPress site as a simple file explorer.
 
-Google Drive is a trademark of Google LLC. This plugin is not affiliated with or endorsed by Google.
-
-WordPress is a trademark of the WordPress Foundation. This plugin is not affiliated with or sponsored by,  the WordPress Foundation.
+Find this free plugin useful? Please support my work on this plugin by sending me a <a href="https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h">one-time donation</a> (50% of the proceeds go to Ukraine).
 
 Key features:
 
@@ -31,9 +28,15 @@ Key features:
   - Logged-in users
   - Specific roles
 
+Find this free plugin useful? Please support my work on this plugin by [making a donation](https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h).
+
 == Privacy ==
 
 This plugin relies on third party services to function.
+
+Google Drive is a trademark of Google LLC. This plugin is not affiliated with or endorsed by Google.
+
+WordPress is a trademark of the WordPress Foundation. This plugin is not affiliated with or sponsored by,  the WordPress Foundation.
 
 == Third Party Services ==
 
@@ -129,7 +132,7 @@ Stripe Terms / Legal:
 
 2. In WordPress admin:
 
-- Go to **Tools -> seljeDrive Document Library for Google Drive**
+- Go to **Settings -> seljeDrive Document Library for Google Drive**
 - Add your **Client ID** and **Client Secret**
 - Copy the **Redirect URI** shown on the plugin admin page
 
@@ -143,7 +146,7 @@ Stripe Terms / Legal:
 
 === Create a library ===
 
-1. Go to **Tools -> seljeDrive Document Library for Google Drive**
+1. Go to **Settings -> seljeDrive Document Library for Google Drive**
 2. Under **Libraries**, add a library:
 
 - Name
@@ -176,6 +179,17 @@ WordPress typically uses compiled `.mo` files at runtime.
 2. Plugin admin page.
 
 == Changelog ==
+
+= 1.2.0 =
+
+- Moved settings page from Tools to Settings menu
+- Admin notices now display feedback after save, connect, disconnect, and delete actions
+- Client Secret is now encrypted at rest (AES-256-CBC)
+- Folder listings now paginate beyond 200 files (up to 2 000)
+- Added rate limiting on REST endpoints (60 requests/minute per IP)
+- Stale folder cache cleared automatically when a library is deleted
+- Admin page HTML extracted to a separate template file for maintainability
+- Added placeholder text to the Allowed file extensions field
 
 = 1.1.0 =
 
@@ -237,6 +251,10 @@ WordPress typically uses compiled `.mo` files at runtime.
 - Improved admin UI translations
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+
+Settings page moved to the Settings menu. Client Secret is now encrypted at rest — re-save your OAuth credentials after upgrading to encrypt the stored value.
 
 = 1.1.0 =
 

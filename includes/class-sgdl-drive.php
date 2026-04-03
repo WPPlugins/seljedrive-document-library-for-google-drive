@@ -11,10 +11,21 @@ final class SGDL_Drive
     private const DRIVE_BASE = 'https://www.googleapis.com/drive/v3';
 
     private SGDL_Token_Store $token_store;
+    private SGDL_Crypto $crypto;
 
-    public function __construct(SGDL_Token_Store $token_store)
+    public function __construct(SGDL_Token_Store $token_store, SGDL_Crypto $crypto)
     {
         $this->token_store = $token_store;
+        $this->crypto = $crypto;
+    }
+
+    private function get_client_secret(): string
+    {
+        $raw = (string)get_option(SGDL_OPTIONS_CLIENT_SECRET, '');
+        if (strpos($raw, 'sgdl_enc:') === 0) {
+            return $this->crypto->decrypt(substr($raw, 9));
+        }
+        return $raw;
     }
 
     public function authorize_url(string $redirect_uri, string $state): string
@@ -39,7 +50,7 @@ final class SGDL_Drive
     public function exchange_code(string $code, string $redirect_uri): array
     {
         $client_id = (string)get_option(SGDL_OPTIONS_CLIENT_ID, '');
-        $client_secret = (string)get_option(SGDL_OPTIONS_CLIENT_SECRET, '');
+        $client_secret = $this->get_client_secret();
 
         $resp = wp_remote_post(self::TOKEN_URL, [
             'timeout' => 20,
@@ -66,7 +77,7 @@ final class SGDL_Drive
         }
 
         $client_id = (string)get_option(SGDL_OPTIONS_CLIENT_ID, '');
-        $client_secret = (string)get_option(SGDL_OPTIONS_CLIENT_SECRET, '');
+        $client_secret = $this->get_client_secret();
 
         $resp = wp_remote_post(self::TOKEN_URL, [
             'timeout' => 20,
@@ -210,14 +221,35 @@ final class SGDL_Drive
     public function list_children(string $folder_id): array
     {
         $q = sprintf("'%s' in parents and trashed=false", str_replace("'", "\\'", $folder_id));
-        return $this->request('GET', '/files', [
-            'q' => $q,
-            'pageSize' => 200,
-            'fields' => 'files(id,name,mimeType,modifiedTime,size,webViewLink,webContentLink,thumbnailLink,iconLink)',
-            'orderBy' => 'folder,name',
-            'supportsAllDrives' => 'true',
-            'includeItemsFromAllDrives' => 'true',
-        ]);
+        $fields = 'nextPageToken,files(id,name,mimeType,modifiedTime,size,webViewLink,webContentLink,thumbnailLink,iconLink)';
+        $all_files = [];
+        $page_token = null;
+        $page_limit = 10; // cap at 2 000 files
+
+        do {
+            $params = [
+                'q' => $q,
+                'pageSize' => 200,
+                'fields' => $fields,
+                'orderBy' => 'folder,name',
+                'supportsAllDrives' => 'true',
+                'includeItemsFromAllDrives' => 'true',
+            ];
+            if ($page_token !== null) {
+                $params['pageToken'] = $page_token;
+            }
+            $data = $this->request('GET', '/files', $params);
+            if (!empty($data['error'])) {
+                return $data;
+            }
+            foreach (($data['files'] ?? []) as $file) {
+                $all_files[] = $file;
+            }
+            $page_token = isset($data['nextPageToken']) ? (string)$data['nextPageToken'] : null;
+            $page_limit--;
+        } while ($page_token !== null && $page_limit > 0);
+
+        return ['files' => $all_files];
     }
 
     public function search_in_folder(string $folder_id, string $term, bool $use_full_text = true): array

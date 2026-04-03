@@ -3,7 +3,7 @@
  * Plugin Name: seljeDrive Document Library for Google Drive
  * Plugin URI: https://wordpress.org/plugins/seljedrive-document-library-for-google-drive/
  * Description: Displays a public Google Drive folder (shared link) as an explorer-style document library via shortcode.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Text Domain: seljedrive-document-library-for-google-drive
  * Domain Path: /languages
  * License: GPLv2 or later
@@ -30,7 +30,7 @@ if (!function_exists('sgdl_uninstall_cleanup')) {
 
 register_uninstall_hook(__FILE__, 'sgdl_uninstall_cleanup');
 
-define('SGDL_PLUGIN_VERSION', '1.1.0');
+define('SGDL_PLUGIN_VERSION', '1.2.0');
 define('SGDL_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SGDL_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('SGDL_DONATION_URL', 'https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h');
@@ -55,7 +55,7 @@ if (!function_exists('sgdl_plugin_action_links')) {
             return is_array($links) ? $links : [];
         }
 
-        $url = admin_url('tools.php?page=seljedrive-document-library-for-google-drive');
+        $url = admin_url('options-general.php?page=seljedrive-document-library-for-google-drive');
         $settings = '<a href="' . esc_url($url) . '">' . esc_html__('Settings', 'seljedrive-document-library-for-google-drive') . '</a>';
 
         $links = is_array($links) ? $links : [];
@@ -70,10 +70,10 @@ add_action('plugins_loaded', static function () {
     $crypto = new SGDL_Crypto();
     $token_store = new SGDL_Token_Store($crypto);
     $libraries = new SGDL_Library_Store();
-    $drive = new SGDL_Drive($token_store);
+    $drive = new SGDL_Drive($token_store, $crypto);
 
     $plugin = new SGDL_Plugin(
-        new SGDL_Admin($token_store, $libraries, $drive),
+        new SGDL_Admin($token_store, $libraries, $drive, $crypto),
         new SGDL_Rest($libraries, $drive)
     );
 

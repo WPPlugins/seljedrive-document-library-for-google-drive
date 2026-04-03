@@ -62,8 +62,32 @@ final class SGDL_Rest
         ]);
     }
 
-    public function permission(WP_REST_Request $request): bool
+    private function check_rate_limit()
     {
+        $ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '';
+        if ($ip === '') {
+            return true;
+        }
+        $key = 'sgdl_rl_' . md5($ip);
+        $count = (int)get_transient($key);
+        if ($count >= 60) {
+            return new WP_Error(
+                'rate_limit_exceeded',
+                __('Too many requests. Please try again later.', 'seljedrive-document-library-for-google-drive'),
+                ['status' => 429]
+            );
+        }
+        set_transient($key, $count + 1, MINUTE_IN_SECONDS);
+        return true;
+    }
+
+    public function permission(WP_REST_Request $request)
+    {
+        $rate = $this->check_rate_limit();
+        if (is_wp_error($rate)) {
+            return $rate;
+        }
+
         $id = (string)$request['id'];
 
         $library = $this->libraries->get($id);

@@ -33,6 +33,10 @@ final class SGDL_Library_Store
     public function delete(string $id): void
     {
         $libraries = $this->all();
+        if (isset($libraries[$id]) && is_array($libraries[$id])) {
+            $cache_key = 'sgdl_root_' . md5($id . '|' . (string)($libraries[$id]['share_url'] ?? ''));
+            delete_transient($cache_key);
+        }
         unset($libraries[$id]);
         update_option(SGDL_OPTIONS_LIBRARIES, $libraries, false);
     }
