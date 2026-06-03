@@ -3,9 +3,9 @@ Contributors: seljenes
 Tags: google drive, documents, file browser, shortcode, library
 Donate link: https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,16 +144,60 @@ Stripe Terms / Legal:
 
 - Click **Connect Google**
 
-=== Create a library ===
+== Plugin settings ==
 
-1. Go to **Settings -> seljeDrive Document Library for Google Drive**
-2. Under **Libraries**, add a library:
+=== Google OAuth ===
 
-- Name
-- Public Folder Share URL
-- Access mode
+**Client ID**
+The OAuth 2.0 Client ID from your Google Cloud project. Find it under APIs & Services > Credentials > OAuth 2.0 Client IDs in the Google Cloud Console.
 
-3. Save.
+**Client Secret**
+The OAuth 2.0 Client Secret from your Google Cloud project. It is stored encrypted (AES-256-CBC) in the WordPress database. Leave the field blank to keep the existing stored secret when re-saving settings.
+
+**Redirect URI**
+A read-only field showing the URI you must register as an Authorized Redirect URI in your Google Cloud Console OAuth client. Copy it with the Copy button and paste it into Google Cloud Console before clicking Connect Google.
+
+**Connect Google / Disconnect**
+After saving your Client ID and Client Secret, click Connect Google to start the OAuth authorization flow. Once the authorization is complete, the status shows Connected. Click Disconnect at any time to remove the stored OAuth token.
+
+=== Libraries ===
+
+**Name**
+A label for your own reference to identify this library in the admin. It is not visible to visitors on the frontend.
+
+**Public Folder Share URL**
+The sharing URL of a Google Drive folder. The folder must be shared with "Anyone with the link can view" in Google Drive before it will work with this plugin.
+
+**Access**
+Controls who can browse this library:
+
+- Public: Anyone, including non-logged-in visitors.
+- Logged-in users: Only authenticated WordPress users.
+- Specific roles: Only users with the selected WordPress roles.
+
+**Allowed roles**
+Only shown when Access is set to Specific roles. Check all WordPress user roles that should be allowed to view the library. Visitors not matching a selected role will see an access denied message.
+
+**Hide Open button**
+When enabled, the Open button is hidden in the file list. Visitors cannot open files in a new browser tab directly from the library.
+
+**Hide Download button**
+When enabled, the Download button is hidden in the file list. Visitors cannot download files directly from the library.
+
+**Remove header from frontend**
+When enabled, the breadcrumb navigation and the search bar at the top of the library are removed from the frontend display. Useful when you want a minimal, non-navigable file list.
+
+**Icon is preview of file content**
+When enabled, Google Drive preview thumbnails are loaded as file icons instead of generic file-type icons. This provides a visual preview of each file's contents, but may slightly increase page load time for large folders.
+
+**Frontend language**
+Sets the display language for this library's UI elements (buttons, status messages, labels). Defaults to the WordPress site language if left on Default. Change this per library if you need a different language than the site default.
+
+**Root folder label**
+Custom text displayed as the label for the top-level breadcrumb in the file explorer. Leave empty to use the plugin's built-in default root label (typically "Root" or its translation).
+
+**Allowed file extensions**
+A comma-separated list of file extensions to show in the library, e.g. pdf,docx,xlsx. Leave empty to display all file types from the Google Drive folder. Extensions are matched case-insensitively.
 
 == Frequently Asked Questions ==
 
@@ -179,6 +223,17 @@ WordPress typically uses compiled `.mo` files at runtime.
 2. Plugin admin page.
 
 == Changelog ==
+
+= 1.3.0 =
+
+- Added styled hover tooltips (info icons) on every settings field in the admin page
+- Redirect URI is now copyable via a Copy button
+- Rebuilt the sidebar developer section: renamed to "-FROM THE DEVELOPER-", added structured headings for Other plugins, Other software, Contact, and Visit our vacation homes
+- Documentation link now opens the full readme in an inline overlay instead of opening an external website
+- Added links to seljeDrive Document Library for Google Drive, seljeVisitorsFlags, Skriveline, sTimeFlow, Discord, and Sansel Rental
+- Updated readme Plugin settings section with descriptions of every setting
+- Tested up to WordPress 7.0
+- Updated Norwegian Bokmål translation
 
 = 1.2.1 =
 
@@ -255,6 +310,10 @@ WordPress typically uses compiled `.mo` files at runtime.
 - Improved admin UI translations
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+
+Admin UI improvements: hover tooltips on all settings fields, copyable Redirect URI, rebuilt developer sidebar with documentation overlay. No database changes required.
 
 = 1.2.1 =
 

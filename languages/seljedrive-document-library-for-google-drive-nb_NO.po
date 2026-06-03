@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: seljedrive-document-library-for-google-drive 1.1.0\n"
+"Project-Id-Version: seljedrive-document-library-for-google-drive 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-09 09:47+0000\n"
-"PO-Revision-Date: 2026-03-09 10:58+0100\n"
+"POT-Creation-Date: 2026-06-03 00:00+0000\n"
+"PO-Revision-Date: 2026-06-03 00:00+0100\n"
 "Last-Translator: Tormod Seljenes <tormod@seljenes.no>\n"
 "Language-Team: \n"
 "Language: nb\n"
@@ -269,3 +269,96 @@ msgstr "Bruk denne kortkoden for å bygge inn biblioteket på en side."
 
 msgid "Who can access this library via REST calls."
 msgstr "Hvem kan få tilgang til dette biblioteket via REST-kall."
+
+msgid "-FROM THE DEVELOPER-"
+msgstr "-FRA UTVIKLEREN-"
+
+msgid "Developer webpage"
+msgstr "Utviklerens nettside"
+
+msgid "Documentation"
+msgstr "Dokumentasjon"
+
+msgid "Other plugins"
+msgstr "Andre tillegg"
+
+msgid "seljeDrive Document Library for Google Drive"
+msgstr "seljeDrive Dokumentbibliotek for Google Disk"
+
+msgid "seljeVisitorsFlags"
+msgstr "seljeVisitorsFlags"
+
+msgid "Other software"
+msgstr "Annen programvare"
+
+msgid "skrivline - your notetaking app"
+msgstr "skrivline – din notisapp"
+
+msgid "sTimeFlow - your forensic timeline generator"
+msgstr "sTimeFlow – din rettsmedisinske tidslinjegenerator"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Discord"
+msgstr "Discord"
+
+msgid "Visit our vacation homes"
+msgstr "Besøk feriehjemmene våre"
+
+msgid "Sansel Rental - your vacation homes in Norway and Spain"
+msgstr "Sansel Rental – feriehjemmer i Norge og Spania"
+
+msgid "Click to copy the Redirect URI to your clipboard."
+msgstr "Klikk for å kopiere Redirect URI til utklippstavlen."
+
+msgid "Close"
+msgstr "Lukk"
+
+msgid "The OAuth 2.0 Client ID from your Google Cloud project. Find it under APIs & Services > Credentials > OAuth 2.0 Client IDs in the Google Cloud Console."
+msgstr "OAuth 2.0-klient-ID-en fra Google Cloud-prosjektet ditt. Finn den under API-er og tjenester > Legitimasjon > OAuth 2.0-klient-ID-er i Google Cloud Console."
+
+msgid "The OAuth 2.0 Client Secret from your Google Cloud project. It is stored encrypted in the WordPress database. Leave blank to keep the existing stored secret."
+msgstr "OAuth 2.0-klienthemmeligheten fra Google Cloud-prosjektet ditt. Den lagres kryptert i WordPress-databasen. La stå tomt for å beholde den eksisterende hemmeligheten."
+
+msgid "Copy this URI and add it as an Authorized Redirect URI in your Google Cloud Console OAuth client settings. This is required for the Google authorization flow to work."
+msgstr "Kopier denne URI-en og legg den til som en autorisert omdirigerings-URI i OAuth-klientinnstillingene dine i Google Cloud Console. Dette er nødvendig for at Google-autorisasjonsflyten skal fungere."
+
+msgid "A label for your own reference to identify this library. It is not displayed on the frontend."
+msgstr "En etikett for din egen referanse for å identifisere dette biblioteket. Den vises ikke i frontenden."
+
+msgid "The sharing URL of the Google Drive folder. The folder must be shared with \"Anyone with the link can view\" in Google Drive."
+msgstr "Delingsadressen til Google Disk-mappen. Mappen må deles med «Alle som har lenken kan se» i Google Disk."
+
+msgid "Controls who can browse this library. Public: anyone, including non-logged-in visitors. Logged-in users: only authenticated WordPress users. Specific roles: only users with selected roles."
+msgstr "Styrer hvem som kan bla gjennom dette biblioteket. Offentlig: alle, inkludert ikke-innloggede besøkende. Innloggede brukere: kun autentiserte WordPress-brukere. Spesifikke roller: kun brukere med valgte roller."
+
+msgid "Only shown when Access is set to \"Specific roles\". Check all WordPress user roles that should be allowed to view this library."
+msgstr "Vises kun når tilgang er satt til «Spesifikke roller». Kryss av for alle WordPress-brukerroller som skal ha tilgang til dette biblioteket."
+
+msgid "Optional display settings for this library's frontend view. Each option can be toggled independently."
+msgstr "Valgfrie visningsinnstillinger for dette bibliotekets frontendvisning. Hvert alternativ kan slås av og på uavhengig."
+
+msgid "When checked, the \"Open\" button is hidden from the file list. Visitors cannot open files in a new tab from the library."
+msgstr "Når avkrysset, skjules «Åpne»-knappen fra fillisten. Besøkende kan ikke åpne filer i en ny fane fra biblioteket."
+
+msgid "When checked, the \"Download\" button is hidden from the file list. Visitors cannot download files directly from the library."
+msgstr "Når avkrysset, skjules «Last ned»-knappen fra fillisten. Besøkende kan ikke laste ned filer direkte fra biblioteket."
+
+msgid "When checked, the breadcrumb navigation and the search bar at the top of the library are removed from the frontend display."
+msgstr "Når avkrysset, fjernes brødsmulestinavigasjonen og søkefeltet øverst i biblioteket fra frontendvisningen."
+
+msgid "When checked, Google Drive preview thumbnails are used as file icons instead of generic file type icons. Provides a visual preview of each file but may slightly increase page load time."
+msgstr "Når avkrysset, brukes forhåndsvisningsminiatyrer fra Google Disk som filsymboler i stedet for generiske filtypeikoner. Gir en visuell forhåndsvisning av hver fil, men kan øke lastetiden litt."
+
+msgid "Sets the display language for this library's UI elements (buttons, status messages). Defaults to the site's language if not set."
+msgstr "Angir visningsspråket for dette bibliotekets UI-elementer (knapper, statusmeldinger). Standard er nettstedets språk hvis ikke angitt."
+
+msgid "Custom text shown as the label for the top-level breadcrumb in the file explorer. Leave empty to use the plugin's default root label."
+msgstr "Egendefinert tekst som vises som etikett for toppnivå-brødsmulestien i filutforskeren. La stå tomt for å bruke tilleggets standard rotmappeetikett."
+
+msgid "Comma-separated list of file extensions to show in the library, e.g. pdf,docx,xlsx. Leave empty to display all file types from the folder."
+msgstr "Kommaseparert liste over filtyper som skal vises i biblioteket, f.eks. pdf,docx,xlsx. La stå tomt for å vise alle filtyper fra mappen."
+
+msgid "Paste the OAuth Client Secret. Leave blank to keep the existing secret."
+msgstr "Lim inn OAuth-klienthemmeligheten. La stå tomt for å beholde den eksisterende hemmeligheten."

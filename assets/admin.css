@@ -162,3 +162,180 @@
   border-color: #ffffff;
   color: #ffffff;
 }
+
+/* ── Tooltip info icons ─────────────────────────────────────────── */
+.sgdl-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  background: #646970;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 10px;
+  font-style: normal;
+  line-height: 1;
+  cursor: help;
+  position: relative;
+  margin-left: 4px;
+  vertical-align: middle;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.sgdl-tip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1d2327;
+  color: #fff;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+  width: 240px;
+  max-width: 240px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 9999;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+.sgdl-tip::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1d2327;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 9999;
+}
+
+.sgdl-tip:hover::after,
+.sgdl-tip:hover::before {
+  opacity: 1;
+}
+
+/* Flip tooltip above when near right edge */
+.svf-settings-sidebar .sgdl-tip::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.svf-settings-sidebar .sgdl-tip::before {
+  left: auto;
+  right: 4px;
+  transform: none;
+}
+
+/* ── Redirect URI row ───────────────────────────────────────────── */
+.sgdl-redirect-uri-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sgdl-redirect-uri-row code {
+  flex: 1 1 auto;
+  word-break: break-all;
+}
+
+/* ── Sidebar section headings ───────────────────────────────────── */
+.sgdl-dev-section-heading {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1d2327;
+  border-bottom: 1px solid #dcdcde;
+  padding-bottom: 6px;
+}
+
+.sgdl-sidebar-heading {
+  margin: 12px 0 4px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d2327;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ── Documentation modal ────────────────────────────────────────── */
+.sgdl-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.sgdl-modal-box {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+  width: 100%;
+  max-width: 780px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sgdl-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #dcdcde;
+  flex-shrink: 0;
+}
+
+.sgdl-modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #646970;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.sgdl-modal-close:hover {
+  background: #f0f0f1;
+  color: #1d2327;
+}
+
+.sgdl-modal-body {
+  overflow-y: auto;
+  padding: 16px 18px;
+  flex: 1 1 auto;
+}
+
+.sgdl-readme-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+  color: #1d2327;
+}

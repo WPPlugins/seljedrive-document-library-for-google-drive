@@ -36,8 +36,28 @@ if (!defined('ABSPATH')) {
  * @var string      $copy_label
  * @var string      $copy_shortcode_title
  */
+
+$readme_path    = SGDL_PLUGIN_DIR . 'readme.txt';
+$readme_content = file_exists($readme_path) ? file_get_contents($readme_path) : '';
 ?>
 <div class="wrap svf-settings-page">
+
+  <!-- ── README modal ──────────────────────────────────────────────── -->
+  <div id="sgdl-readme-modal" class="sgdl-modal-overlay" style="display:none"
+       role="dialog" aria-modal="true" aria-labelledby="sgdl-modal-title">
+    <div class="sgdl-modal-box">
+      <div class="sgdl-modal-header">
+        <h2 id="sgdl-modal-title" style="margin:0;font-size:1.1em">
+          <?php echo esc_html__('Documentation', 'seljedrive-document-library-for-google-drive'); ?>
+        </h2>
+        <button type="button" class="sgdl-modal-close" id="sgdl-readme-close"
+                aria-label="<?php echo esc_attr__('Close', 'seljedrive-document-library-for-google-drive'); ?>">&times;</button>
+      </div>
+      <div class="sgdl-modal-body">
+        <pre class="sgdl-readme-pre"><?php echo esc_html($readme_content); ?></pre>
+      </div>
+    </div>
+  </div>
 
   <!-- ── Header ─────────────────────────────────────────────────── -->
   <div class="svf-settings-header">
@@ -81,9 +101,9 @@ if (!defined('ABSPATH')) {
           <table class="form-table" role="presentation">
             <tr>
               <th scope="row">
-                <label for="sgdl_client_id"
-                       title="<?php echo esc_attr__('Paste the OAuth Client ID from your Google Cloud project.', 'seljedrive-document-library-for-google-drive'); ?>">
+                <label for="sgdl_client_id">
                   <?php echo esc_html__('Client ID', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('The OAuth 2.0 Client ID from your Google Cloud project. Find it under APIs & Services > Credentials > OAuth 2.0 Client IDs in the Google Cloud Console.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
               </th>
               <td>
@@ -94,9 +114,9 @@ if (!defined('ABSPATH')) {
             </tr>
             <tr>
               <th scope="row">
-                <label for="sgdl_client_secret"
-                       title="<?php echo esc_attr__('Paste the OAuth Client Secret from your Google Cloud project.', 'seljedrive-document-library-for-google-drive'); ?>">
+                <label for="sgdl_client_secret">
                   <?php echo esc_html__('Client Secret', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('The OAuth 2.0 Client Secret from your Google Cloud project. It is stored encrypted in the WordPress database. Leave blank to keep the existing stored secret.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
               </th>
               <td>
@@ -114,9 +134,17 @@ if (!defined('ABSPATH')) {
           ); ?>
         </form>
 
-        <p>
-          <strong><?php echo esc_html__('Redirect URI:', 'seljedrive-document-library-for-google-drive'); ?></strong>
-          <code><?php echo esc_html($redirect_uri); ?></code>
+        <p class="sgdl-redirect-uri-row">
+          <strong>
+            <?php echo esc_html__('Redirect URI:', 'seljedrive-document-library-for-google-drive'); ?>
+            <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('Copy this URI and add it as an Authorized Redirect URI in your Google Cloud Console OAuth client settings. This is required for the Google authorization flow to work.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
+          </strong>
+          <code id="sgdl-redirect-uri-value"><?php echo esc_html($redirect_uri); ?></code>
+          <button type="button" class="button sgdl-copy-uri"
+                  data-uri="<?php echo esc_attr($redirect_uri); ?>"
+                  title="<?php echo esc_attr__('Click to copy the Redirect URI to your clipboard.', 'seljedrive-document-library-for-google-drive'); ?>">
+            <?php echo esc_html__('Copy', 'seljedrive-document-library-for-google-drive'); ?>
+          </button>
         </p>
 
         <?php if ($connected) : ?>
@@ -235,9 +263,9 @@ if (!defined('ABSPATH')) {
           <table class="form-table" role="presentation">
             <tr>
               <th scope="row">
-                <label for="sgdl_library_name"
-                       title="<?php echo esc_attr__('A label for your own reference (not shown on the frontend).', 'seljedrive-document-library-for-google-drive'); ?>">
+                <label for="sgdl_library_name">
                   <?php echo esc_html__('Name', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('A label for your own reference to identify this library. It is not displayed on the frontend.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
               </th>
               <td>
@@ -248,9 +276,9 @@ if (!defined('ABSPATH')) {
             </tr>
             <tr>
               <th scope="row">
-                <label for="sgdl_share_url"
-                       title="<?php echo esc_attr__('Paste the share link to a public Google Drive folder.', 'seljedrive-document-library-for-google-drive'); ?>">
+                <label for="sgdl_share_url">
                   <?php echo esc_html__('Public Folder Share URL', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('The sharing URL of the Google Drive folder. The folder must be shared with "Anyone with the link can view" in Google Drive.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
               </th>
               <td>
@@ -261,9 +289,9 @@ if (!defined('ABSPATH')) {
             </tr>
             <tr>
               <th scope="row">
-                <label for="sgdl_access_mode"
-                       title="<?php echo esc_attr__('Choose who can access this library.', 'seljedrive-document-library-for-google-drive'); ?>">
+                <label for="sgdl_access_mode">
                   <?php echo esc_html__('Access', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('Controls who can browse this library. Public: anyone, including non-logged-in visitors. Logged-in users: only authenticated WordPress users. Specific roles: only users with selected roles.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
               </th>
               <td>
@@ -282,8 +310,9 @@ if (!defined('ABSPATH')) {
               </td>
             </tr>
             <tr class="sgdl-roles-row">
-              <th scope="row" title="<?php echo esc_attr__('If access is restricted to roles, select which roles can use the library.', 'seljedrive-document-library-for-google-drive'); ?>">
+              <th scope="row">
                 <?php echo esc_html__('Allowed roles', 'seljedrive-document-library-for-google-drive'); ?>
+                <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('Only shown when Access is set to "Specific roles". Check all WordPress user roles that should be allowed to view this library.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
               </th>
               <td>
                 <?php foreach ($roles as $role_key => $role) :
@@ -301,28 +330,34 @@ if (!defined('ABSPATH')) {
               </td>
             </tr>
             <tr>
-              <th scope="row" title="<?php echo esc_attr__('Optional UI tweaks for the frontend library view.', 'seljedrive-document-library-for-google-drive'); ?>">
+              <th scope="row">
                 <?php echo esc_html__('Customization', 'seljedrive-document-library-for-google-drive'); ?>
+                <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('Optional display settings for this library\'s frontend view. Each option can be toggled independently.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
               </th>
               <td>
                 <label style="display:block" title="<?php echo esc_attr__('Hide the Open action button on the frontend.', 'seljedrive-document-library-for-google-drive'); ?>">
                   <input type="checkbox" name="hide_open" value="1"<?php checked($lib_hide_open, true); ?> />
                   <?php echo esc_html__('Hide Open button', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('When checked, the "Open" button is hidden from the file list. Visitors cannot open files in a new tab from the library.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
                 <label style="display:block" title="<?php echo esc_attr__('Hide the Download action button on the frontend.', 'seljedrive-document-library-for-google-drive'); ?>">
                   <input type="checkbox" name="hide_download" value="1"<?php checked($lib_hide_download, true); ?> />
                   <?php echo esc_html__('Hide Download button', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('When checked, the "Download" button is hidden from the file list. Visitors cannot download files directly from the library.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
                 <label style="display:block" title="<?php echo esc_attr__('Remove the breadcrumbs and search header area from the frontend.', 'seljedrive-document-library-for-google-drive'); ?>">
                   <input type="checkbox" name="remove_header" value="1"<?php checked($lib_remove_header, true); ?> />
                   <?php echo esc_html__('Remove header from frontend', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('When checked, the breadcrumb navigation and the search bar at the top of the library are removed from the frontend display.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
                 <label style="display:block" title="<?php echo esc_attr__('Use Google Drive file preview thumbnails as icons in the frontend list.', 'seljedrive-document-library-for-google-drive'); ?>">
                   <input type="checkbox" name="use_thumbnails" value="1"<?php checked($lib_use_thumbnails, true); ?> />
                   <?php echo esc_html__('Icon is preview of file content', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('When checked, Google Drive preview thumbnails are used as file icons instead of generic file type icons. Provides a visual preview of each file but may slightly increase page load time.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
                 <label style="display:block" title="<?php echo esc_attr__('Choose the language for this library UI on the frontend.', 'seljedrive-document-library-for-google-drive'); ?>">
                   <?php echo esc_html__('Frontend language', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('Sets the display language for this library\'s UI elements (buttons, status messages). Defaults to the site\'s language if not set.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                   <select name="frontend_locale">
                     <option value=""<?php selected($lib_frontend_locale, ''); ?>>
                       <?php echo esc_html__('Default (site language)', 'seljedrive-document-library-for-google-drive'); ?>
@@ -340,6 +375,7 @@ if (!defined('ABSPATH')) {
                 </label>
                 <label style="display:block" title="<?php echo esc_attr__('Optional label for the root folder breadcrumb. Leave empty to use the default.', 'seljedrive-document-library-for-google-drive'); ?>">
                   <?php echo esc_html__('Root folder label', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('Custom text shown as the label for the top-level breadcrumb in the file explorer. Leave empty to use the plugin\'s default root label.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                   <input name="root_label" type="text" class="regular-text"
                          value="<?php echo esc_attr($lib_root_label); ?>" />
                 </label>
@@ -347,9 +383,9 @@ if (!defined('ABSPATH')) {
             </tr>
             <tr>
               <th scope="row">
-                <label for="sgdl_allowed_exts"
-                       title="<?php echo esc_attr__('Comma-separated list. Leave empty to allow all file types.', 'seljedrive-document-library-for-google-drive'); ?>">
+                <label for="sgdl_allowed_exts">
                   <?php echo esc_html__('Allowed file extensions', 'seljedrive-document-library-for-google-drive'); ?>
+                  <span class="sgdl-tip" data-tooltip="<?php echo esc_attr__('Comma-separated list of file extensions to show in the library, e.g. pdf,docx,xlsx. Leave empty to display all file types from the folder.', 'seljedrive-document-library-for-google-drive'); ?>">&#x2139;</span>
                 </label>
               </th>
               <td>
@@ -391,44 +427,69 @@ if (!defined('ABSPATH')) {
     <div class="svf-settings-sidebar">
 
       <div class="svf-sidebar-box">
-        <h3><?php echo esc_html__('From the developer', 'seljedrive-document-library-for-google-drive'); ?></h3>
-        <?php
-        $doc_links = [
-            [
-                'label' => __('Developer webpage', 'seljedrive-document-library-for-google-drive'),
-                'url'   => 'https://seljenes.no/',
-            ],
-            [
-                'label' => __('Documentation', 'seljedrive-document-library-for-google-drive'),
-                'url'   => 'https://seljenes.no/seljetools/',
-            ],
-            [
-                'label' => __('selje Visitors Flags', 'seljedrive-document-library-for-google-drive'),
-                'url'   => 'https://wordpress.org/plugins/seljevisitorsflags/',
-            ],
-        ];
-        $site_host = wp_parse_url(home_url(), PHP_URL_HOST);
-        ?>
+        <h3 class="sgdl-dev-section-heading">
+          <?php echo esc_html__('-FROM THE DEVELOPER-', 'seljedrive-document-library-for-google-drive'); ?>
+        </h3>
+
         <ul class="svf-doc-links">
-          <?php foreach ($doc_links as $doc_link) :
-              $label    = (string)($doc_link['label'] ?? '');
-              $link_url = (string)($doc_link['url'] ?? '');
-              if ($label === '' || $link_url === '') {
-                  continue;
-              }
-              $link_host   = wp_parse_url($link_url, PHP_URL_HOST);
-              $is_external = is_string($link_host) && $link_host !== ''
-                  && is_string($site_host) && $site_host !== ''
-                  && strcasecmp($link_host, $site_host) !== 0;
-          ?>
-            <li>
-              <a href="<?php echo esc_url($link_url); ?>"
-                 <?php echo $is_external ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
-                <?php echo esc_html($label); ?>
-              </a>
-            </li>
-          <?php endforeach; ?>
+          <li>
+            <a href="https://seljenes.no/" target="_blank" rel="noopener noreferrer">
+              <?php echo esc_html__('Developer webpage', 'seljedrive-document-library-for-google-drive'); ?>
+            </a>
+          </li>
+          <li>
+            <a href="#" id="sgdl-open-readme" class="sgdl-readme-link">
+              <?php echo esc_html__('Documentation', 'seljedrive-document-library-for-google-drive'); ?>
+            </a>
+          </li>
         </ul>
+
+        <h4 class="sgdl-sidebar-heading"><?php echo esc_html__('Other plugins', 'seljedrive-document-library-for-google-drive'); ?></h4>
+        <ul class="svf-doc-links">
+          <li>
+            <a href="https://wordpress.org/plugins/seljedrive-document-library-for-google-drive/" target="_blank" rel="noopener noreferrer">
+              <?php echo esc_html__('seljeDrive Document Library for Google Drive', 'seljedrive-document-library-for-google-drive'); ?>
+            </a>
+          </li>
+          <li>
+            <a href="https://wordpress.org/plugins/seljevisitorsflags/" target="_blank" rel="noopener noreferrer">
+              <?php echo esc_html__('seljeVisitorsFlags', 'seljedrive-document-library-for-google-drive'); ?>
+            </a>
+          </li>
+        </ul>
+
+        <h4 class="sgdl-sidebar-heading"><?php echo esc_html__('Other software', 'seljedrive-document-library-for-google-drive'); ?></h4>
+        <ul class="svf-doc-links">
+          <li>
+            <a href="https://skrivline.com" target="_blank" rel="noopener noreferrer">
+              <?php echo esc_html__('skrivline - your notetaking app', 'seljedrive-document-library-for-google-drive'); ?>
+            </a>
+          </li>
+          <li>
+            <a href="https://stimeflow.org" target="_blank" rel="noopener noreferrer">
+              <?php echo esc_html__('sTimeFlow - your forensic timeline generator', 'seljedrive-document-library-for-google-drive'); ?>
+            </a>
+          </li>
+        </ul>
+
+        <h4 class="sgdl-sidebar-heading"><?php echo esc_html__('Contact', 'seljedrive-document-library-for-google-drive'); ?></h4>
+        <ul class="svf-doc-links">
+          <li>
+            <a href="https://discord.gg/CAdgskTt6Q" target="_blank" rel="noopener noreferrer">
+              <?php echo esc_html__('Discord', 'seljedrive-document-library-for-google-drive'); ?>
+            </a>
+          </li>
+        </ul>
+
+        <h4 class="sgdl-sidebar-heading"><?php echo esc_html__('Visit our vacation homes', 'seljedrive-document-library-for-google-drive'); ?></h4>
+        <ul class="svf-doc-links">
+          <li>
+            <a href="https://en.sansel.no" target="_blank" rel="noopener noreferrer">
+              <?php echo esc_html__('Sansel Rental - your vacation homes in Norway and Spain', 'seljedrive-document-library-for-google-drive'); ?>
+            </a>
+          </li>
+        </ul>
+
       </div><!-- /.svf-sidebar-box -->
 
     </div><!-- /.svf-settings-sidebar -->

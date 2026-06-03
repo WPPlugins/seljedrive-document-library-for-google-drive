@@ -3,7 +3,7 @@
  * Plugin Name: seljeDrive Document Library for Google Drive
  * Plugin URI: https://wordpress.org/plugins/seljedrive-document-library-for-google-drive/
  * Description: Displays a public Google Drive folder (shared link) as an explorer-style document library via shortcode.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Text Domain: seljedrive-document-library-for-google-drive
  * Domain Path: /languages
  * License: GPLv2 or later
@@ -30,7 +30,7 @@ if (!function_exists('sgdl_uninstall_cleanup')) {
 
 register_uninstall_hook(__FILE__, 'sgdl_uninstall_cleanup');
 
-define('SGDL_PLUGIN_VERSION', '1.2.1');
+define('SGDL_PLUGIN_VERSION', '1.3.0');
 define('SGDL_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SGDL_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('SGDL_DONATION_URL', 'https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h');

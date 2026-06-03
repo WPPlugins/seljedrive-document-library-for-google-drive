@@ -1,8 +1,8 @@
 ﻿msgid ""
 msgstr ""
-"Project-Id-Version: seljedrive-document-library-for-google-drive 1.1.0\n"
+"Project-Id-Version: seljedrive-document-library-for-google-drive 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-09 09:47+0000\n"
+"POT-Creation-Date: 2026-06-03 00:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -255,5 +255,98 @@ msgid "Use this shortcode to embed the library on a page."
 msgstr ""
 
 msgid "Who can access this library via REST calls."
+msgstr ""
+
+msgid "-FROM THE DEVELOPER-"
+msgstr ""
+
+msgid "Developer webpage"
+msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "Other plugins"
+msgstr ""
+
+msgid "seljeDrive Document Library for Google Drive"
+msgstr ""
+
+msgid "seljeVisitorsFlags"
+msgstr ""
+
+msgid "Other software"
+msgstr ""
+
+msgid "skrivline - your notetaking app"
+msgstr ""
+
+msgid "sTimeFlow - your forensic timeline generator"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Discord"
+msgstr ""
+
+msgid "Visit our vacation homes"
+msgstr ""
+
+msgid "Sansel Rental - your vacation homes in Norway and Spain"
+msgstr ""
+
+msgid "Click to copy the Redirect URI to your clipboard."
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "The OAuth 2.0 Client ID from your Google Cloud project. Find it under APIs & Services > Credentials > OAuth 2.0 Client IDs in the Google Cloud Console."
+msgstr ""
+
+msgid "The OAuth 2.0 Client Secret from your Google Cloud project. It is stored encrypted in the WordPress database. Leave blank to keep the existing stored secret."
+msgstr ""
+
+msgid "Copy this URI and add it as an Authorized Redirect URI in your Google Cloud Console OAuth client settings. This is required for the Google authorization flow to work."
+msgstr ""
+
+msgid "A label for your own reference to identify this library. It is not displayed on the frontend."
+msgstr ""
+
+msgid "The sharing URL of the Google Drive folder. The folder must be shared with \"Anyone with the link can view\" in Google Drive."
+msgstr ""
+
+msgid "Controls who can browse this library. Public: anyone, including non-logged-in visitors. Logged-in users: only authenticated WordPress users. Specific roles: only users with selected roles."
+msgstr ""
+
+msgid "Only shown when Access is set to \"Specific roles\". Check all WordPress user roles that should be allowed to view this library."
+msgstr ""
+
+msgid "Optional display settings for this library's frontend view. Each option can be toggled independently."
+msgstr ""
+
+msgid "When checked, the \"Open\" button is hidden from the file list. Visitors cannot open files in a new tab from the library."
+msgstr ""
+
+msgid "When checked, the \"Download\" button is hidden from the file list. Visitors cannot download files directly from the library."
+msgstr ""
+
+msgid "When checked, the breadcrumb navigation and the search bar at the top of the library are removed from the frontend display."
+msgstr ""
+
+msgid "When checked, Google Drive preview thumbnails are used as file icons instead of generic file type icons. Provides a visual preview of each file but may slightly increase page load time."
+msgstr ""
+
+msgid "Sets the display language for this library's UI elements (buttons, status messages). Defaults to the site's language if not set."
+msgstr ""
+
+msgid "Custom text shown as the label for the top-level breadcrumb in the file explorer. Leave empty to use the plugin's default root label."
+msgstr ""
+
+msgid "Comma-separated list of file extensions to show in the library, e.g. pdf,docx,xlsx. Leave empty to display all file types from the folder."
+msgstr ""
+
+msgid "Paste the OAuth Client Secret. Leave blank to keep the existing secret."
 msgstr ""
 

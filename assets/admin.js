@@ -115,5 +115,76 @@
         .catch(function () {
         });
     });
+
+    // Copy Redirect URI button
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('.sgdl-copy-uri') : null;
+      if (!el) return;
+
+      e.preventDefault();
+
+      var uri = el.getAttribute('data-uri') || '';
+      if (!uri) return;
+
+      copyText(uri)
+        .then(function () {
+          var copiedText = (window.sgdlAdmin && window.sgdlAdmin.copied) ? window.sgdlAdmin.copied : 'Copied';
+          var originalText = el.textContent;
+          var originalTitle = el.getAttribute('title');
+          el.textContent = copiedText;
+          window.setTimeout(function () {
+            el.textContent = originalText;
+            if (originalTitle !== null) {
+              el.setAttribute('title', originalTitle);
+            }
+          }, 1200);
+        })
+        .catch(function () {
+        });
+    });
+
+    // Documentation readme modal
+    var openBtn  = document.getElementById('sgdl-open-readme');
+    var modal    = document.getElementById('sgdl-readme-modal');
+    var closeBtn = document.getElementById('sgdl-readme-close');
+
+    if (openBtn && modal) {
+      openBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        modal.style.display = 'flex';
+        if (closeBtn) {
+          closeBtn.focus();
+        }
+      });
+    }
+
+    if (closeBtn && modal) {
+      closeBtn.addEventListener('click', function () {
+        modal.style.display = 'none';
+        if (openBtn) {
+          openBtn.focus();
+        }
+      });
+    }
+
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+          if (openBtn) {
+            openBtn.focus();
+          }
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.style.display !== 'none') {
+          modal.style.display = 'none';
+          if (openBtn) {
+            openBtn.focus();
+          }
+        }
+      });
+    }
   });
 })();
