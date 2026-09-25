@@ -3,9 +3,9 @@ Contributors: seljenes
 Tags: google drive, documents, file browser, shortcode, library
 Donate link: https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -224,6 +224,17 @@ WordPress typically uses compiled `.mo` files at runtime.
 
 == Changelog ==
 
+= 1.3.6 =
+
+- Tested up to WordPress 7.1
+- Fixed REST rate limiting: the per-visitor limit (60 requests per minute) now uses a fixed one-minute window, so visitors who browse steadily are no longer locked out
+- Sanitized the visitor IP address used for rate limiting
+- Removed a redundant uninstall hook registration (cleanup is handled by uninstall.php)
+- Prefixed admin template variables to resolve Plugin Check naming warnings
+- Added Leagues 4 Friends to the Other software section in the admin sidebar
+- Donate button in the admin header now uses a more visible warm orange colour with better text contrast
+- Added a seljeSoft link under Contact in the admin sidebar
+
 = 1.3.0 =
 
 - Added styled hover tooltips (info icons) on every settings field in the admin page
@@ -310,6 +321,10 @@ WordPress typically uses compiled `.mo` files at runtime.
 - Improved admin UI translations
 
 == Upgrade Notice ==
+
+= 1.3.6 =
+
+Compatibility with WordPress 7.1 and a fix for visitors being incorrectly rate limited while browsing a library. No database changes required.
 
 = 1.3.0 =
 

@@ -148,19 +148,25 @@
   margin: 0;
 }
 
-.sgdl-donate-button,
-.sgdl-donate-button:visited {
-  background: #ca6ce6;
-  border-color: #ffffff;
+/* Warm orange complements the teal brand; white text meets WCAG AA (~5.2:1).
+   .wp-core-ui .button prefix is needed to override core .button-secondary styles. */
+.wp-core-ui .button.sgdl-donate-button,
+.wp-core-ui .button.sgdl-donate-button:visited {
+  background: #c2410c;
+  border-color: #c2410c;
   color: #ffffff;
   font-weight: 700;
 }
 
-.sgdl-donate-button:hover,
-.sgdl-donate-button:focus {
-  background: #b65fd1;
-  border-color: #ffffff;
+.wp-core-ui .button.sgdl-donate-button:hover,
+.wp-core-ui .button.sgdl-donate-button:focus {
+  background: #9a3412;
+  border-color: #9a3412;
   color: #ffffff;
+}
+
+.wp-core-ui .button.sgdl-donate-button:focus {
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 3px #9a3412;
 }
 
 /* ── Tooltip info icons ─────────────────────────────────────────── */
