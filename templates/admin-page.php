@@ -499,12 +499,7 @@ $sgdl_readme_content = file_exists($sgdl_readme_path) ? file_get_contents($sgdl_
           </li>
           <li>
             <a href="https://stimeflow.org" target="_blank" rel="noopener noreferrer">
-              <?php echo esc_html__('sTimeFlow - forensic timeline generator', 'seljedrive-document-library-for-google-drive'); ?>
-            </a>
-          </li>
-          <li>
-            <a href="https://skrivline.com" target="_blank" rel="noopener noreferrer">
-              <?php echo esc_html__('skrivline - your notetaking app', 'seljedrive-document-library-for-google-drive'); ?>
+              <?php echo esc_html__('sTimeFlow - timeline builder', 'seljedrive-document-library-for-google-drive'); ?>
             </a>
           </li>
         </ul>

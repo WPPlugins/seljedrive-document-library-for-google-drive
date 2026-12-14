@@ -3,11 +3,11 @@
  * Plugin Name: seljeDrive Document Library for Google Drive
  * Plugin URI: https://wordpress.org/plugins/seljedrive-document-library-for-google-drive/
  * Description: Displays a public Google Drive folder (shared link) as an explorer-style document library via shortcode.
- * Version: 1.3.6
+ * Version: 1.3.7
  * Text Domain: seljedrive-document-library-for-google-drive
  * Domain Path: /languages
- * License: GPLv2 or later
- * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * License: MIT
+ * License URI: https://opensource.org/licenses/MIT
  * Author: Tormod Seljenes
  * Author URI: https://seljenes.no
  */
@@ -16,10 +16,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('SGDL_PLUGIN_VERSION', '1.3.6');
+define('SGDL_PLUGIN_VERSION', '1.3.7');
 define('SGDL_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SGDL_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('SGDL_DONATION_URL', 'https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h');
+define('SGDL_DONATION_URL', 'https://buymeacoffee.com/seljesoft');
 define('SGDL_OPTIONS_CLIENT_ID', 'sgdl_client_id');
 define('SGDL_OPTIONS_CLIENT_SECRET', 'sgdl_client_secret');
 define('SGDL_OPTIONS_TOKEN', 'sgdl_token');

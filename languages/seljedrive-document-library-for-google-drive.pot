@@ -281,7 +281,7 @@ msgstr ""
 msgid "skrivline - your notetaking app"
 msgstr ""
 
-msgid "sTimeFlow - your forensic timeline generator"
+msgid "sTimeFlow - timeline builder"
 msgstr ""
 
 msgid "Contact"

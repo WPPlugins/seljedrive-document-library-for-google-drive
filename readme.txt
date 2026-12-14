@@ -1,13 +1,13 @@
 === seljeDrive Document Library for Google Drive ===
 Contributors: seljenes
 Tags: google drive, documents, file browser, shortcode, library
-Donate link: https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h
+Donate link: https://buymeacoffee.com/seljesoft
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.6
-License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Stable tag: 1.3.7
+License: MIT
+License URI: https://opensource.org/licenses/MIT
 
 Embed a Google Drive folder as a browsable document library on your WordPress site using a simple shortcode.
 
@@ -15,7 +15,7 @@ Embed a Google Drive folder as a browsable document library on your WordPress si
 
 seljeDrive Document Library for Google Drive lets you publish a Google Drive folder on your WordPress site as a simple file explorer.
 
-Find this free plugin useful? Please support my work on this plugin by sending me a <a href="https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h">one-time donation</a> (50% of the proceeds go to Ukraine).
+Find this free plugin useful? You can support my work by <a href="https://buymeacoffee.com/seljesoft">buying me a coffee</a>.
 
 Key features:
 
@@ -28,7 +28,7 @@ Key features:
   - Logged-in users
   - Specific roles
 
-Find this free plugin useful? Please support my work on this plugin by [making a donation](https://buy.stripe.com/28EbJ1aRyfwp3tncUWbQY0h).
+Find this free plugin useful? You can support my work by [buying me a coffee](https://buymeacoffee.com/seljesoft).
 
 == Privacy ==
 
@@ -93,11 +93,11 @@ Google APIs Terms of Service:
 
 - https://developers.google.com/terms
 
-= Stripe (Donate link) =
+= Buy Me a Coffee (Donate link) =
 
 What it is used for:
 
-- Optional donations via a Stripe-hosted checkout page
+- Optional donations via the developer's Buy Me a Coffee page
 
 When data is sent:
 
@@ -105,15 +105,15 @@ When data is sent:
 
 What data is sent:
 
-- The plugin itself does not send payment details. Clicking **Donate** opens a Stripe-hosted page in your browser. Stripe then receives the data needed to load and process the checkout (such as your IP address, browser/user agent, and any information you enter on the checkout page).
+- The plugin itself sends nothing. Clicking **Donate** opens buymeacoffee.com in your browser. Buy Me a Coffee then receives the data needed to load the page and process a payment (such as your IP address, browser/user agent, and any information you enter there).
 
-Stripe Privacy Policy:
+Buy Me a Coffee Privacy Policy:
 
-- https://stripe.com/privacy
+- https://buymeacoffee.com/privacy-policy
 
-Stripe Terms / Legal:
+Buy Me a Coffee Terms:
 
-- https://stripe.com/legal
+- https://buymeacoffee.com/terms
 
 == Installation ==
 
@@ -224,6 +224,13 @@ WordPress typically uses compiled `.mo` files at runtime.
 
 == Changelog ==
 
+= 1.3.7 =
+
+- Tested up to WordPress 7.2
+- License changed to MIT (a permissive, GPL-compatible license)
+- Donate button and donate link now go to Buy Me a Coffee (buymeacoffee.com/seljesoft)
+- Admin sidebar: sTimeFlow is now described as a timeline builder; removed the skrivline link (the app has closed)
+
 = 1.3.6 =
 
 - Tested up to WordPress 7.1
@@ -321,6 +328,10 @@ WordPress typically uses compiled `.mo` files at runtime.
 - Improved admin UI translations
 
 == Upgrade Notice ==
+
+= 1.3.7 =
+
+WordPress 7.2 compatibility, MIT license, new donate link and updated admin sidebar links. No database changes required.
 
 = 1.3.6 =
 
